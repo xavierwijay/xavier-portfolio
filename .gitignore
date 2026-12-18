@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.vercel/
+.research/
+out/
+coverage/
+.env*
+*.pem
+*.key
+*.log
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
