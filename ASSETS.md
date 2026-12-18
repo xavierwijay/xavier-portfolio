@@ -1,0 +1,39 @@
+# Portfolio artwork
+
+All site photography and project images are served locally. Image paths, descriptions and the project screenshot helper live in [lib/content.ts](lib/content.ts). Paths below are relative to the project root.
+
+## Replace these two photographs
+
+| Path | Use | Suggested export | Source |
+| --- | --- | --- | --- |
+| `public/images/personal/portrait.webp` | About, centered portrait crop | 1200 × 1500, 4:5 | Temporary AI-generated silhouette, 1024 × 1536 |
+| `public/images/personal/workspace.webp` | Introduction, desk detail | 1800 × 1200, 3:2 | Temporary AI-generated editorial image, 1536 × 1024 |
+
+1. Export your own images as WebP in sRGB. Center the subject, leave space around the head, and remove location metadata and private details from screens. The workspace uses a tighter center crop on tablets.
+2. Overwrite the files at the paths above. Update the two alt descriptions in `images` in `lib/content.ts` to describe the new photos. If using other filenames, change the corresponding `src` values there too. No component changes are required.
+3. Run `npm run dev`, check the intro and About sections, then commit the changed files and deploy. A push to main triggers deployment once Vercel is linked to the repository.
+
+## Identity assets
+
+| Path | Purpose | Size and ratio | Source |
+| --- | --- | --- | --- |
+| `public/images/chrome.webp` | Opening X sculpture | 1254 × 1254, 1:1 | Generated for this portfolio |
+| `public/images/knot.webp` | Second sculpture | 1254 × 1254, 1:1 | Generated for this portfolio |
+| `public/images/bloom.webp` | Third sculpture | 1254 × 1254, 1:1 | Generated for this portfolio |
+| `app/icon.svg` | Favicon | Scalable 1:1 | Original vector mark |
+| `public/social.jpg` | Social share artwork | 1200 × 630, 40:21 | Portfolio typography and chrome artwork |
+
+The three sculptures use transparent backgrounds. The temporary photos and sculptures were made with OpenAI image generation. The silhouette is illustrative and does not depict Xavier. Geist is served locally through the geist package and next/font under the SIL Open Font License.
+
+## Project gallery
+
+All paths below are under `public/images/projects/`. Each folder contains `1.webp` and `2.webp`. These are browser captures of local builds of Xavier’s public projects. The surrounding backgrounds and device frames are portfolio styling. No original repositories need to be checked out to run this site.
+
+| Folder | Screens | Dimensions per file | Revision |
+| --- | --- | --- | --- |
+| `peopleflow/` | Overview and directory with simulated API responses and sample records | 1440 × 960, 3:2 | [apple-hr-system](https://github.com/xavierwijay/apple-hr-system/tree/da134fbe18fa97abd1e9656e7cf0232819951a2a) |
+| `srengenge/` | Landing page and packages | 1440 × 960, 3:2 | [srengengesurf-2](https://github.com/xavierwijay/srengengesurf-2/tree/85a43c7d884fd3ee5181c3ec84ebc77b1f868390) |
+| `surya-panel/` | Homepage and open installation gallery | 1440 × 960, 3:2 | [surya-panel-nusantara](https://github.com/xavierwijay/surya-panel-nusantara/tree/901738e2d24f29f7ace5de6b9014a96866aa72a9) |
+| `abby-coffee/` | Menu and customization sheet, branded Brewline.co in the UI | 780 × 1688, 390:844 | [abbycoffeshop](https://github.com/xavierwijay/abbycoffeshop/tree/fe4b7eeb766f0f93c8dacc18e828eff0d27d4dfb) |
+
+Use screenshots you have the right to publish. Keep the same ratios, avoid private data and update captions in the project entries when replacing them. Original project artwork and marks remain with their respective owners.
