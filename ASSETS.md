@@ -11,7 +11,7 @@ All site photography and project images are served locally. Image paths, descrip
 
 1. Export your own images as WebP in sRGB. Center the subject, leave space around the head, and remove location metadata and private details from screens. The workspace uses a tighter center crop on tablets.
 2. Overwrite the files at the paths above. Update the two alt descriptions in `images` in `lib/content.ts` to describe the new photos. If using other filenames, change the corresponding `src` values there too. No component changes are required.
-3. Run `npm run dev`, check the intro and About sections, then commit the changed files and deploy. A push to main triggers deployment once Vercel is linked to the repository.
+3. Run `npm run dev`, check the intro and About sections, then commit the changed files and push to `main`. Vercel builds and deploys the updated site automatically.
 
 ## Identity assets
 

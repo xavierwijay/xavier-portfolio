@@ -49,4 +49,4 @@ Replace `public/images/personal/portrait.webp` and `public/images/personal/works
 
 Set `site.email` and `site.upwork` in `lib/content.ts` to publish additional contact methods. Use a plain email address and a full HTTPS Upwork profile URL. Empty values hide those links. Only add a project’s optional `live` URL after checking the public demo.
 
-On Vercel, use the Next.js preset, repository root and default build settings. The site reads the Vercel production domain for canonical links and sitemap generation. Use `main` as the production branch when connecting GitHub.
+On Vercel, use the Next.js preset, repository root and default build settings. The site reads the Vercel production domain for canonical links and sitemap generation. The Vercel project `xavier-portfolio` is connected to [xavierwijay/xavier-portfolio](https://github.com/xavierwijay/xavier-portfolio). Push changes to `main` for automatic production builds. After a successful deployment, check the live site linked above.
