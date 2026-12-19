@@ -6,7 +6,7 @@ All site photography and project images are served locally. Image paths, descrip
 
 | Path | Use | Suggested export | Source |
 | --- | --- | --- | --- |
-| `public/images/personal/portrait.webp` | About, centered portrait crop | 1200 × 1500, 4:5 | Xavier Wijaya, cropped to 640 × 800 |
+| `public/images/personal/portrait.webp` | About, centered portrait crop | 1200 × 1500, 4:5 | Xavier Wijaya, cropped to 768 × 960 |
 | `public/images/personal/workspace.webp` | Introduction, speaking on stage | 1600 × 1200, 4:3 | Xavier Wijaya, cropped to 1550 × 1152 |
 
 1. Export your own images as WebP in sRGB. Center the subject, leave space around the head, and remove location metadata and private details from screens. The introduction uses a monochrome treatment and a tighter crop on tablets. Only publish cropped derivatives without bystanders or private information.
