@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { images } from "../lib/content";
@@ -76,11 +77,19 @@ export function Sculptures() {
         <i className="drop large" />
         <i className="drop small" />
       </div>
-      <span className="counter" aria-hidden="true">
-        {String(index + 1).padStart(2, "0")}
-        <i style={{ "--index": index, "--count": items.length } as React.CSSProperties} />
-        <span>{String(items.length).padStart(2, "0")}</span>
-      </span>
+      <div className="slide-nav" role="group" aria-label="Chrome sculptures">
+        <button type="button" aria-label="Previous sculpture" onClick={() => step(-1)}>
+          <ArrowLeft size={20} strokeWidth={1.5} />
+        </button>
+        <span className="counter" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+          <i style={{ "--index": index, "--count": items.length } as React.CSSProperties} />
+          <span>{String(items.length).padStart(2, "0")}</span>
+        </span>
+        <button type="button" aria-label="Next sculpture" onClick={() => step(1)}>
+          <ArrowRight size={20} strokeWidth={1.5} />
+        </button>
+      </div>
     </>
   );
 }

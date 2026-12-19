@@ -525,7 +525,6 @@ figcaption {
   align-items: center;
   gap: 13px;
   font-size: 13px;
-  right: var(--pad);
 }
 .counter span:last-child {
   color: #6b6a64;
@@ -544,7 +543,38 @@ figcaption {
   transform: translateX(calc(var(--index) * 100%));
   transition: transform 0.5s var(--ease);
 }
-.counter,
+.slide-nav {
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.slide-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background-color 0.25s;
+}
+.slide-nav button:active {
+  background-color: #17171514;
+}
+@media (hover: hover) {
+  .slide-nav button:hover {
+    background-color: #1717150a;
+  }
+  .slide-nav svg {
+    transition: transform 0.3s var(--ease);
+  }
+  .slide-nav button:first-child:hover svg {
+    transform: translateX(-3px);
+  }
+  .slide-nav button:last-child:hover svg {
+    transform: translateX(3px);
+  }
+}
+.slide-nav,
 .explore {
   position: absolute;
   bottom: clamp(28px, 5vh, 68px);
@@ -1090,7 +1120,7 @@ figcaption {
   .small {
     right: 4%;
   }
-  .counter {
+  .slide-nav {
     position: static;
     height: auto;
   }
