@@ -465,14 +465,25 @@ figcaption {
   object-fit: contain;
   user-select: none;
   opacity: 0;
-  transform: rotate(-35deg) scale(0.68);
+  filter: blur(clamp(8px, 1.2vw, 18px));
+  transform: rotate(-18deg) scale(0.84);
   transition:
-    opacity 0.4s,
-    transform 0.8s cubic-bezier(0.22, 0.9, 0.26, 1.07);
+    opacity 0.65s ease-in-out,
+    filter 0.68s ease-in,
+    transform 0.78s ease-in-out;
 }
 .float img.current {
   opacity: 1;
+  filter: none;
   transform: none;
+  transition:
+    opacity 0.72s ease-in-out,
+    filter 0.96s ease-in-out,
+    transform 1.12s cubic-bezier(0.22, 0.78, 0.26, 1.05);
+}
+.playback svg {
+  width: 16px;
+  fill: currentColor;
 }
 .drop {
   position: absolute;
@@ -1207,6 +1218,8 @@ figcaption {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .playback { display: none; }
+  .float img { filter: none; }
   *,
   *::before,
   *::after {
