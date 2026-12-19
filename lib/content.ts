@@ -28,7 +28,7 @@ export const images = {
   },
   portrait: {
     src: portrait,
-    alt: "Xavier Wijaya in a dark jacket against a light wall",
+    alt: "Monochrome portrait of Xavier Wijaya in a dark jacket",
   },
   coffee: "/images/projects/abby-coffee/table.webp",
   sculptures: [

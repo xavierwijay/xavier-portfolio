@@ -6,12 +6,12 @@ All site photography and project images are served locally. Image paths, descrip
 
 | Path | Use | Suggested export | Source |
 | --- | --- | --- | --- |
-| `public/images/personal/portrait.webp` | About, centered portrait crop | 1200 × 1500, 4:5 | Xavier Wijaya, cropped to 864 × 1080 |
+| `public/images/personal/portrait.webp` | About, transparent portrait cutout | 1200 × 1500, 4:5 | Xavier Wijaya, lossless 624 × 780 cutout |
 | `public/images/personal/workspace.webp` | Beyond the Code, speaking on stage | 1600 × 1200, 4:3 | Xavier Wijaya, cropped to 2160 × 1605 |
 
 The two personal WebPs are delivered directly at their exported resolution to avoid a second lossy compression pass. Keep the exported files optimized for web delivery.
 
-1. Export your own images as WebP in sRGB. Center the subject, leave space around the head, and remove location metadata and private details from screens. The speaking photograph uses a monochrome treatment and a tighter crop on tablets. Only publish cropped derivatives without bystanders or private information.
+1. Use a transparent background for the About portrait. The current portrait uses the original photographic pixels with a refined ImageGen mask. CSS supplies the monochrome treatment, warm red disc and shadow. Export your own images as WebP in sRGB. Center the subject, leave space around the head, and remove location metadata and private details from screens. The speaking photograph uses a monochrome treatment and a tighter crop on tablets. Only publish cropped derivatives without bystanders or private information.
 2. Overwrite the files at the paths above. Update the two alt descriptions in `images` in `lib/content.ts` to describe the new photos. If using other filenames, update their imports at the top of the same file. No component changes are required.
 3. Run `npm run dev`, check the About and Beyond the Code sections, then commit the changed files and push to `main`. Vercel builds and deploys the updated site automatically.
 

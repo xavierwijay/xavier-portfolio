@@ -708,9 +708,22 @@ figcaption {
   filter: grayscale(1) contrast(1.06);
   object-position: 60% 40%;
 }
+.about .photo {
+  isolation: isolate;
+  border-bottom: 1px solid #17171535;
+}
+.about .photo::before {
+  content: "";
+  position: absolute;
+  width: 91%;
+  aspect-ratio: 1;
+  top: 19%;
+  left: 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 20%, #ff7442, var(--accent) 47%, #df3818 96%);
+}
 .about .photo img {
-  filter: saturate(0.72);
-  object-position: 50% 28%;
+  filter: grayscale(1) contrast(1.05) drop-shadow(12px 12px 13px #310c022e);
 }
 .photo img {
   object-fit: cover;
