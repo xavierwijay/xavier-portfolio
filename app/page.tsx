@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { images, site, projects, shot } from "../lib/content";
 import { Sculptures } from "../components/Sculptures";
+import { Beyond } from "../components/Beyond";
 import { Expertise } from "../components/Expertise";
 import { External, Footer } from "../components/Shared";
 
@@ -119,13 +120,17 @@ export default function Home() {
             What should your users be able to <em>do?</em>
           </h2>
           <div className="intro-body">
-            <div className="photo reveal">
-              <Image
-                {...images.workspace}
-                fill
-                sizes="(max-width:700px) 90vw, 48vw"
-                className="media"
-              />
+            <div className="intro-lines reveal" aria-hidden="true">
+              <svg viewBox="0 0 600 330" fill="none" className="media">
+                {Array.from({ length: 36 }, (_, i) => (
+                  <path
+                    key={i}
+                    d={`M-5 ${235 - i * 4} C160 ${260 - i * 9} 190 ${-145 + i * 16} 300 165 S455 ${270 - i * 8} 605 ${70 + i * 5}`}
+                    stroke={i === 18 ? "var(--accent)" : "currentColor"}
+                    strokeWidth={i === 18 ? 3 : 0.9}
+                  />
+                ))}
+              </svg>
             </div>
             <div>
               <p>
@@ -152,17 +157,22 @@ export default function Home() {
             </h2>
             <p>
               I’m a freelance full stack developer based in {site.location}. I
-              like figuring out how a design holds up once real people start
-              using it.
+              build websites and web apps, from the first screen a customer sees
+              to the database behind it.
             </p>
             <p>
-              Take a search box. I care about how it feels to type, what you see
-              when nothing matches and how the database finds the right records.
-              I build all three parts.
+              For{" "}
+              <Link className="story-link" href="/work/peopleflow">
+                PeopleFlow
+              </Link>
+              , I built a directory in React and connected it to an Express API
+              that searches employee records in MongoDB. I like working on both
+              sides of that exchange.
             </p>
             <p>
-              When we work together, I’ll share working versions early so we can
-              try things, talk through trade-offs and decide what to build next.
+              If we work together, I’ll ask what you need people to do, share a
+              working version early and explain the trade-offs before we settle
+              on a direction.
             </p>
             <a className="underline-link" href="#contact">
               Let’s talk <ArrowDownRight size={20} />
@@ -177,6 +187,7 @@ export default function Home() {
             />
           </div>
         </section>
+        <Beyond />
         <Expertise />
       </main>
       <Footer />

@@ -22,7 +22,7 @@ export const site = {
 };
 
 export const images = {
-  workspace: {
+  speaking: {
     src: speaking,
     alt: "Xavier Wijaya speaking into a microphone during a presentation",
   },
@@ -35,6 +35,28 @@ export const images = {
     { src: "/images/chrome.webp", alt: "Liquid chrome X" },
     { src: "/images/knot.webp", alt: "Polished silver trefoil knot" },
     { src: "/images/bloom.webp", alt: "Six-point chrome bloom" },
+  ],
+};
+
+export const background = {
+  education:
+    "My background is in Informatics Engineering at Universitas Kristen Satya Wacana (SWCU), where I served as president of the Informatics Engineering Student Union.",
+  highlights: [
+    {
+      label: "Scholarship",
+      title: "Bank Indonesia Scholarship",
+      detail: "Awardee · GenBI",
+    },
+    {
+      label: "Award",
+      title: "Strategic Management Communication",
+      detail: "Third place · PURE 2026",
+    },
+    {
+      label: "Up next",
+      title: "Apple Developer Academy @ UC Jakarta",
+      detail: "Cohort 2 · 2027",
+    },
   ],
 };
 

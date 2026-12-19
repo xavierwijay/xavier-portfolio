@@ -99,6 +99,15 @@ export function animatePage() {
         scrollTrigger: { trigger: el, start: "top 94%", once: true },
       });
     });
+    gsap.utils.toArray<HTMLElement>(".highlight").forEach((row) => {
+      gsap.from(row, {
+        opacity: 0,
+        y: 16,
+        ease: "power3.out",
+        duration: 0.68,
+        scrollTrigger: { trigger: row, start: "top 95%", once: true },
+      });
+    });
     gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
       if (el.getBoundingClientRect().top > innerHeight) {
         gsap.from(el, {
