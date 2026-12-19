@@ -41,39 +41,46 @@ export function Sculptures() {
     setIndex((i) => (i + n + items.length) % items.length);
   }
   return (
-    <div
-      ref={art}
-      className="art"
-      onTouchCancel={() => setTouching(false)}
-      onTouchStart={(e) => {
-        setTouching(true);
-        touch.current = e.touches[0].clientX;
-      }}
-      onTouchEnd={(e) => {
-        setTouching(false);
-        const x = touch.current - e.changedTouches[0].clientX;
-        if (Math.abs(x) > 60) step(Math.sign(x));
-      }}
-    >
-      <div className="sculpture">
-        <div className="float">
-          {items.map((item, i) => (
-            <Image
-              key={item.src}
-              {...item}
-              fill
-              sizes="(max-width: 700px) 74vw, 45vw"
-              quality={90}
-              preload={i === 0}
-              className={index === i ? "current" : ""}
-              aria-hidden={index !== i}
-              draggable={false}
-            />
-          ))}
+    <>
+      <div
+        ref={art}
+        className="art"
+        onTouchCancel={() => setTouching(false)}
+        onTouchStart={(e) => {
+          setTouching(true);
+          touch.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          setTouching(false);
+          const x = touch.current - e.changedTouches[0].clientX;
+          if (Math.abs(x) > 60) step(Math.sign(x));
+        }}
+      >
+        <div className="sculpture">
+          <div className="float">
+            {items.map((item, i) => (
+              <Image
+                key={item.src}
+                {...item}
+                fill
+                sizes="(max-width: 700px) 74vw, 45vw"
+                quality={90}
+                preload={i === 0}
+                className={index === i ? "current" : ""}
+                aria-hidden={index !== i}
+                draggable={false}
+              />
+            ))}
+          </div>
         </div>
+        <i className="drop large" />
+        <i className="drop small" />
       </div>
-      <i className="drop large" />
-      <i className="drop small" />
-    </div>
+      <span className="counter" aria-hidden="true">
+        {String(index + 1).padStart(2, "0")}
+        <i style={{ "--index": index, "--count": items.length } as React.CSSProperties} />
+        <span>{String(items.length).padStart(2, "0")}</span>
+      </span>
+    </>
   );
 }
