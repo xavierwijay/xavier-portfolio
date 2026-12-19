@@ -1,4 +1,4 @@
-# Xavier · Freelance Full Stack Developer
+# Xavier Wijaya · Freelance Full Stack Developer
 
 [Live portfolio](https://xavier-portfolio-beta.vercel.app/)
 
@@ -47,6 +47,6 @@ The app uses React, TypeScript and Lucide React. Server Components render conten
 
 Replace `public/images/personal/portrait.webp` and `public/images/personal/workspace.webp` and update their alt descriptions in `lib/content.ts`. See [ASSETS.md](ASSETS.md) for export dimensions and attribution.
 
-Set `site.email` and `site.upwork` in `lib/content.ts` to publish additional contact methods. Use a plain email address and a full HTTPS Upwork profile URL. Empty values hide those links. Only add a project’s optional `live` URL after checking the public demo.
+Update the email address and social profile URLs in `lib/content.ts`. Optional profile links are hidden until configured. Only add a project’s optional `live` URL after checking the public demo.
 
 On Vercel, use the Next.js preset, repository root and default build settings. The site reads the Vercel production domain for canonical links and sitemap generation. The Vercel project `xavier-portfolio` is connected to [xavierwijay/xavier-portfolio](https://github.com/xavierwijay/xavier-portfolio). Push changes to `main` for automatic production builds. After a successful deployment, check the live site linked above.

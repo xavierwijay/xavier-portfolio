@@ -25,6 +25,16 @@ function pointerEffects(signal: AbortSignal) {
     },
     { signal },
   );
+  art?.parentElement?.addEventListener(
+    "pointerleave",
+    () => {
+      moves.forEach((m) => {
+        m.x(0);
+        m.y(0);
+      });
+    },
+    { signal },
+  );
   document
     .querySelectorAll<HTMLElement>(".magnetic, .project-visual, .glass")
     .forEach((el) => {
@@ -47,8 +57,8 @@ function pointerEffects(signal: AbortSignal) {
           if (el.classList.contains("glass")) {
             el.style.setProperty("--shine", x + "px " + y + "px");
           } else {
-            xTo((x - r.width / 2) * (cursor ? 0.78 : 0.16));
-            yTo((y - r.height / 2) * (cursor ? 0.78 : 0.22));
+            xTo((x - r.width / 2) * (cursor ? 0.58 : 0.085));
+            yTo((y - r.height / 2) * (cursor ? 0.62 : 0.16));
           }
         },
         { signal },
@@ -69,7 +79,7 @@ export function animatePage() {
   const desktop = matchMedia("(hover:hover) and (pointer:fine)").matches;
   const controller = new AbortController();
   const lenis = desktop
-    ? new Lenis({ lerp: 0.115, anchors: true, stopInertiaOnNavigate: true })
+    ? new Lenis({ lerp: 0.13, anchors: true, stopInertiaOnNavigate: true })
     : null;
   const tick = (seconds: number) => lenis?.raf(seconds * 1000);
   if (lenis) {
@@ -81,10 +91,10 @@ export function animatePage() {
     gsap.utils.toArray<HTMLElement>("[data-words]").forEach((el) => {
       const split = SplitText.create(el, { type: "words" });
       gsap.from(split.words, {
-        yPercent: 32,
+        yPercent: 24,
         opacity: 0,
         duration: 0.62,
-        stagger: 0.045,
+        stagger: 0.038,
         ease: "power3.out",
         scrollTrigger: { trigger: el, start: "top 94%", once: true },
       });
@@ -92,18 +102,20 @@ export function animatePage() {
     gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
       if (el.getBoundingClientRect().top > innerHeight) {
         gsap.from(el, {
-          clipPath: "inset(10% 0 35% 0)",
+          clipPath: "inset(5% 0 28% 0)",
           duration: 0.95,
           ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 96%", once: true },
         });
       }
-      if (desktop)
+      if (desktop) {
+        const photo = el.classList.contains("photo");
         gsap.fromTo(
           el.querySelector(".media"),
-          { scale: 1.065 },
+          { scale: photo ? 1.12 : 1.05, yPercent: photo ? -3 : 0 },
           {
-            scale: 1,
+            scale: photo ? 1.1 : 1,
+            yPercent: photo ? 3 : 0,
             ease: "none",
             scrollTrigger: {
               trigger: el,
@@ -113,6 +125,7 @@ export function animatePage() {
             },
           },
         );
+      }
     });
     gsap.utils.toArray<HTMLElement>(".dark").forEach((el) => {
       gsap.from(el, {
@@ -127,8 +140,9 @@ export function animatePage() {
     });
     if (document.querySelector(".art") && desktop) {
       gsap.to(".art", {
-        yPercent: 10,
-        rotate: 5,
+        yPercent: 13,
+        scale: 0.94,
+        rotation: 6,
         ease: "none",
         scrollTrigger: {
           trigger: ".hero",

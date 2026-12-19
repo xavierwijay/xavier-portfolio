@@ -1,10 +1,20 @@
+import portrait from "../public/images/personal/portrait.webp";
+import speaking from "../public/images/personal/workspace.webp";
+
 export const site = {
   name: "Xavier",
+  familyName: "Wijaya",
+  get fullName() {
+    return this.name + " " + this.familyName;
+  },
+  location: "Indonesia",
   role: "Full Stack Developer",
   description:
     "I build thoughtful websites and web applications that bring design and engineering together.",
   github: "https://github.com/xavierwijay",
-  email: "",
+  email: "xavierwijayahere@gmail.com",
+  linkedin: "https://www.linkedin.com/in/xavierwijaya/",
+  instagram: "https://www.instagram.com/xavier.wijay/",
   upwork: "",
   url: process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -13,13 +23,14 @@ export const site = {
 
 export const images = {
   workspace: {
-    src: "/images/personal/workspace.webp",
-    alt: "Sunlight across a laptop, headphones and wireframe sketches",
+    src: speaking,
+    alt: "Xavier Wijaya speaking into a microphone during a presentation",
   },
   portrait: {
-    src: "/images/personal/portrait.webp",
-    alt: "Monochrome study of a silhouette working by a window",
+    src: portrait,
+    alt: "Xavier Wijaya in a dark jacket against a light wall",
   },
+  coffee: "/images/projects/abby-coffee/table.webp",
   sculptures: [
     { src: "/images/chrome.webp", alt: "Liquid chrome X" },
     { src: "/images/knot.webp", alt: "Polished silver trefoil knot" },
@@ -58,6 +69,8 @@ export const expertise = [
 export const projects = [
   {
     slug: "peopleflow",
+    summary:
+      "A searchable employee directory and workforce dashboard, from the React interface to the reporting API.",
     title: "PeopleFlow",
     repo: "apple-hr-system",
     type: "Workforce dashboard",
@@ -83,6 +96,8 @@ export const projects = [
   },
   {
     slug: "srengenge",
+    summary:
+      "A coastal trip planner where groups can compare packages, calculate a total and ask about dates on WhatsApp.",
     title: "Srengenge Surf Camp",
     repo: "srengengesurf-2",
     type: "Travel website",
@@ -108,6 +123,8 @@ export const projects = [
   },
   {
     slug: "surya-panel",
+    summary:
+      "A solar installation portfolio that helps visitors compare projects and contact the team about their own site.",
     title: "Surya Panel Nusantara",
     repo: "surya-panel-nusantara",
     type: "Solar energy website",
@@ -133,6 +150,8 @@ export const projects = [
   },
   {
     slug: "abby-coffee",
+    summary:
+      "A mobile ordering prototype for customizing drinks, reviewing a cart and trying a simulated QRIS checkout.",
     title: "Abby Coffee Shop",
     repo: "abbycoffeshop",
     type: "Mobile ordering interface",

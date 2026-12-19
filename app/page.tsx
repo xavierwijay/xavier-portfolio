@@ -12,8 +12,8 @@ function Hero() {
   return (
     <section className="hero" data-section="" aria-label="Introduction">
       <div className="hero-copy">
-        <p className="eyebrow enter">Freelance Developer</p>
-        <h1 aria-label={site.name + "."}>
+        <p className="eyebrow enter">Freelance · {site.location}</p>
+        <h1 aria-label={site.fullName}>
           {[...site.name, "."].map((letter, i) => (
             <span
               key={i}
@@ -62,6 +62,15 @@ function Work() {
             className={"project " + p.slug}
           >
             <div className="project-visual reveal">
+              {p.slug === "abby-coffee" && (
+                <Image
+                  src={images.coffee}
+                  alt=""
+                  fill
+                  sizes="(max-width:700px) 90vw, 42vw"
+                  className="coffee-table"
+                />
+              )}
               <div className="media">
                 {([1, 2] as const).map((n) => (
                   <Image
@@ -83,7 +92,10 @@ function Work() {
               <h3>{p.title}</h3>
               <ArrowUpRight aria-hidden="true" />
             </div>
-            <p>{p.stack.slice(0, 3).join("  /  ")}</p>
+            <p>{p.summary}</p>
+            <span className="project-stack mono">
+              {p.stack.slice(0, 3).join("  /  ")}
+            </span>
           </Link>
         ))}
       </div>
@@ -104,7 +116,7 @@ export default function Home() {
         >
           <p className="eyebrow">From idea to interface</p>
           <h2 data-words>
-            What should someone be able to <em>do?</em>
+            What should your users be able to <em>do?</em>
           </h2>
           <div className="intro-body">
             <div className="photo reveal">
@@ -136,17 +148,21 @@ export default function Home() {
           <div>
             <p className="eyebrow">About me</p>
             <h2 data-words>
-              Hi, I’m <em>{site.name}.</em>
+              I’m {site.name} <em>{site.familyName}.</em>
             </h2>
             <p>
-              I’m a freelance full stack developer. I like working on both sides
-              of a product, from how a button feels to what happens on the
-              server when you press it.
+              I’m a freelance full stack developer based in {site.location}. I
+              like figuring out how a design holds up once real people start
+              using it.
             </p>
             <p>
-              I’ll ask about the problem first, share progress in plain English
-              and explain the trade-offs. I keep the code organized so the next
-              change is easier to make.
+              Take a search box. I care about how it feels to type, what you see
+              when nothing matches and how the database finds the right records.
+              I build all three parts.
+            </p>
+            <p>
+              When we work together, I’ll share working versions early so we can
+              try things, talk through trade-offs and decide what to build next.
             </p>
             <a className="underline-link" href="#contact">
               Let’s talk <ArrowDownRight size={20} />

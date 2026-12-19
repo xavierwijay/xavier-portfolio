@@ -2,15 +2,15 @@
 
 All site photography and project images are served locally. Image paths, descriptions and the project screenshot helper live in [lib/content.ts](lib/content.ts). Paths below are relative to the project root.
 
-## Replace these two photographs
+## Personal photographs
 
 | Path | Use | Suggested export | Source |
 | --- | --- | --- | --- |
-| `public/images/personal/portrait.webp` | About, centered portrait crop | 1200 × 1500, 4:5 | Temporary AI-generated silhouette, 1024 × 1536 |
-| `public/images/personal/workspace.webp` | Introduction, desk detail | 1800 × 1200, 3:2 | Temporary AI-generated editorial image, 1536 × 1024 |
+| `public/images/personal/portrait.webp` | About, centered portrait crop | 1200 × 1500, 4:5 | Xavier Wijaya, cropped to 640 × 800 |
+| `public/images/personal/workspace.webp` | Introduction, speaking on stage | 1600 × 1200, 4:3 | Xavier Wijaya, cropped to 1550 × 1152 |
 
-1. Export your own images as WebP in sRGB. Center the subject, leave space around the head, and remove location metadata and private details from screens. The workspace uses a tighter center crop on tablets.
-2. Overwrite the files at the paths above. Update the two alt descriptions in `images` in `lib/content.ts` to describe the new photos. If using other filenames, change the corresponding `src` values there too. No component changes are required.
+1. Export your own images as WebP in sRGB. Center the subject, leave space around the head, and remove location metadata and private details from screens. The introduction uses a monochrome treatment and a tighter crop on tablets. Only publish cropped derivatives without bystanders or private information.
+2. Overwrite the files at the paths above. Update the two alt descriptions in `images` in `lib/content.ts` to describe the new photos. If using other filenames, update their imports at the top of the same file. No component changes are required.
 3. Run `npm run dev`, check the intro and About sections, then commit the changed files and push to `main`. Vercel builds and deploys the updated site automatically.
 
 ## Identity assets
@@ -23,11 +23,11 @@ All site photography and project images are served locally. Image paths, descrip
 | `app/icon.svg` | Favicon | Scalable 1:1 | Original vector mark |
 | `public/social.jpg` | Social share artwork | 1200 × 630, 40:21 | Portfolio typography and chrome artwork |
 
-The three sculptures use transparent backgrounds. The temporary photos and sculptures were made with OpenAI image generation. The silhouette is illustrative and does not depict Xavier. Geist is served locally through the geist package and next/font under the SIL Open Font License.
+The three sculptures use transparent backgrounds. The sculptures and the illustrative café backdrop in `public/images/projects/abby-coffee/table.webp` (1100 × 1100) were made with OpenAI image generation. The two photographs of Xavier are real and published with permission. Geist is served locally through the geist package and next/font under the SIL Open Font License.
 
 ## Project gallery
 
-All paths below are under `public/images/projects/`. Each folder contains `1.webp` and `2.webp`. These are browser captures of local builds of Xavier’s public projects. The surrounding backgrounds and device frames are portfolio styling. No original repositories need to be checked out to run this site.
+All paths below are under `public/images/projects/`. Each folder includes `1.webp` and `2.webp`. These are browser captures of local builds of Xavier’s public projects. The surrounding backgrounds and device frames are portfolio styling. No original repositories need to be checked out to run this site.
 
 | Folder | Screens | Dimensions per file | Revision |
 | --- | --- | --- | --- |
