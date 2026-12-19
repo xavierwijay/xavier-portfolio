@@ -17,7 +17,7 @@ export function Beyond() {
           <Image
             {...images.speaking}
             fill
-            sizes="(max-width:700px) 90vw, 42vw"
+            unoptimized
             className="media"
           />
         </div>

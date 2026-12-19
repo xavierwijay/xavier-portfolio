@@ -182,7 +182,7 @@ export default function Home() {
             <Image
               {...images.portrait}
               fill
-              sizes="(max-width:700px) 90vw, 35vw"
+              unoptimized
               className="media"
             />
           </div>

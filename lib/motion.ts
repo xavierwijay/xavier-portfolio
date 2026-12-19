@@ -117,14 +117,12 @@ export function animatePage() {
           scrollTrigger: { trigger: el, start: "top 96%", once: true },
         });
       }
-      if (desktop) {
-        const photo = el.classList.contains("photo");
+      if (desktop && !el.classList.contains("photo")) {
         gsap.fromTo(
           el.querySelector(".media"),
-          { scale: photo ? 1.12 : 1.05, yPercent: photo ? -3 : 0 },
+          { scale: 1.05 },
           {
-            scale: photo ? 1.1 : 1,
-            yPercent: photo ? 3 : 0,
+            scale: 1,
             ease: "none",
             scrollTrigger: {
               trigger: el,
