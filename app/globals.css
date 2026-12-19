@@ -59,7 +59,6 @@ em {
 }
 .mono,
 .eyebrow,
-.counter,
 figcaption {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 12px;
@@ -481,10 +480,6 @@ figcaption {
     filter 0.96s ease-in-out,
     transform 1.12s cubic-bezier(0.22, 0.78, 0.26, 1.05);
 }
-.playback svg {
-  width: 16px;
-  fill: currentColor;
-}
 .drop {
   position: absolute;
   border-radius: 50%;
@@ -524,41 +519,10 @@ figcaption {
   right: 7%;
   bottom: 5%;
 }
-.art-controls,
 .explore {
   position: absolute;
   bottom: clamp(28px, 5vh, 68px);
   height: 48px;
-}
-.art-controls {
-  right: var(--pad);
-  gap: 10px;
-}
-.counter {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  font-size: 13px;
-  margin-right: 16px;
-}
-.counter span:last-child {
-  color: #6b6a64;
-}
-.counter i {
-  width: clamp(56px, 5.8vw, 112px);
-  height: 1px;
-  background: #25251e38;
-}
-.counter i:before {
-  content: "";
-  display: block;
-  height: 1px;
-  width: 33.334%;
-  background: var(--ink);
-  transform: translateX(calc(var(--index) * 100%));
-  transition: transform 0.5s var(--ease);
-}
-.explore {
   left: var(--pad);
   display: flex;
   align-items: center;
@@ -1098,14 +1062,6 @@ figcaption {
   .small {
     right: 4%;
   }
-  .art-controls {
-    position: static;
-    height: auto;
-  }
-  .art-controls button {
-    width: 44px;
-    height: 44px;
-  }
   .explore {
     display: none;
   }
@@ -1218,7 +1174,6 @@ figcaption {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .playback { display: none; }
   .float img { filter: none; }
   *,
   *::before,
