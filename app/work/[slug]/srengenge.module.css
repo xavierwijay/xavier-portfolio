@@ -1,0 +1,47 @@
+.hero,
+.pricing,
+.gallery {
+  padding: 0;
+  background: var(--paper);
+}
+
+.hero picture,
+.pricing picture {
+  display: block;
+  width: 100%;
+}
+
+/* Frame each section below the live site's floating navigation. */
+.hero picture {
+  transform-origin: center top;
+  margin-bottom: -2.8%;
+}
+.pricing picture {
+  margin: -6.3% 0 -3.6%;
+}
+.gallery img {
+  transform-origin: center 8%;
+  margin: -6% 0 0;
+}
+
+:global(.case-info) h2.metric {
+  font-size: min(12vw, 224px);
+  margin-bottom: 0.08em;
+}
+
+@media (max-width: 700px) {
+  .hero,
+  .pricing {
+    max-width: 390px;
+    margin-inline: auto;
+  }
+  .hero picture {
+    margin: 0;
+  }
+  .pricing picture {
+    margin: -21% 0 -8%;
+  }
+  :global(.case-info) h2.metric {
+    font-size: 23vw;
+  }
+}

@@ -29,12 +29,12 @@ The three sculptures use transparent backgrounds. The sculptures and the illustr
 
 ## Project gallery
 
-All paths below are under `public/images/projects/`. Each folder includes `1.webp` and `2.webp`. These are browser captures of local builds of Xavier’s public projects. The surrounding backgrounds and device frames are portfolio styling. No original repositories need to be checked out to run this site.
+All paths below are under `public/images/projects/`. Each folder includes `1.webp` and `2.webp`. These are browser captures of local builds, except for Srengenge, captured on the live site. The surrounding backgrounds and device frames are portfolio styling. No original repositories need to be checked out to run this site.
 
 | Folder | Screens | Dimensions per file | Revision |
 | --- | --- | --- | --- |
 | `peopleflow/` | Overview and directory with simulated API responses and sample records | 1440 × 960, 3:2 | [apple-hr-system](https://github.com/xavierwijay/apple-hr-system/tree/da134fbe18fa97abd1e9656e7cf0232819951a2a) |
-| `srengenge/` | Landing page and packages | 1440 × 960, 3:2 | [srengengesurf-2](https://github.com/xavierwijay/srengengesurf-2/tree/85a43c7d884fd3ee5181c3ec84ebc77b1f868390) |
+| `srengenge/` | [Live homepage and pricing for three passengers](https://www.srengengetrip.online/), `gallery.webp`, `mobile.webp` and `pricing-mobile.webp` | 1440 × 960, gallery 1440 × 1200, mobile 780 × 1688 (390 × 844 at 2×) | Catalog and gallery checked against [technical modernization](https://github.com/xavierwijay/revitalisasi-projek-srengene/tree/97e12de1449fc4a41b1fa08447d199d2927eb317) |
 | `surya-panel/` | Homepage and open installation gallery | 1440 × 960, 3:2 | [surya-panel-nusantara](https://github.com/xavierwijay/surya-panel-nusantara/tree/901738e2d24f29f7ace5de6b9014a96866aa72a9) |
 | `abby-coffee/` | Menu and customization sheet, branded Brewline.co in the UI | 780 × 1688, 390:844 | [abbycoffeshop](https://github.com/xavierwijay/abbycoffeshop/tree/fe4b7eeb766f0f93c8dacc18e828eff0d27d4dfb) |
 

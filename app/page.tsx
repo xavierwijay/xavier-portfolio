@@ -56,49 +56,61 @@ function Work() {
         <span className="mono">(0{projects.length})</span>
       </div>
       <div className="projects">
-        {projects.map((p, i) => (
-          <Link
-            key={p.slug}
-            href={"/work/" + p.slug}
-            className={"project " + p.slug}
-          >
-            <div className="project-visual reveal">
-              {p.slug === "abby-coffee" && (
-                <Image
-                  src={images.coffee}
-                  alt=""
-                  fill
-                  sizes="(max-width:700px) 90vw, 42vw"
-                  className="coffee-table"
-                />
-              )}
-              <div className="media">
-                {([1, 2] as const).map((n) => (
+        {projects.map((p, i) => {
+          const card = (
+            <Link
+              key={p.slug}
+              href={"/work/" + p.slug}
+              className={p.story ? "block" : "project " + p.slug}
+            >
+              <div className="project-visual reveal">
+                {p.slug === "abby-coffee" && (
                   <Image
-                    key={n}
-                    src={shot(p, n)}
-                    width={i === 3 ? 780 : 1440}
-                    height={i === 3 ? 1688 : 960}
-                    alt={p.captions[n - 1]}
-                    quality={85}
-                    sizes={i === 3 ? "36vw" : "(max-width: 700px) 90vw, 55vw"}
+                    src={images.coffee}
+                    alt=""
+                    fill
+                    sizes="(max-width:700px) 90vw, 42vw"
+                    className="coffee-table"
                   />
-                ))}
+                )}
+                <div className="media">
+                  {([1, 2] as const).map((n) => (
+                    <Image
+                      key={n}
+                      src={n === 2 && p.story ? p.story.galleryImage : shot(p, n)}
+                      width={i === 3 ? 780 : 1440}
+                      height={i === 3 ? 1688 : p.story && n === 2 ? 1200 : 960}
+                      alt={p.story && n === 2 ? "" : p.captions[n - 1]}
+                      quality={85}
+                      sizes={i === 3 ? "36vw" : "(max-width: 700px) 90vw, 55vw"}
+                    />
+                  ))}
+                </div>
+                <span className="preview" aria-hidden="true">
+                  View project <ArrowUpRight size={18} />
+                </span>
               </div>
-              <span className="preview" aria-hidden="true">
-                View project <ArrowUpRight size={18} />
+              <div className="project-title flex justify-between items-center">
+                <h3>{p.title}</h3>
+                <ArrowUpRight aria-hidden="true" />
+              </div>
+              <p>{p.summary}</p>
+              <span className="project-stack mono">
+                {p.stack.slice(0, 3).join("  /  ")}
               </span>
-            </div>
-            <div className="project-title flex justify-between items-center">
-              <h3>{p.title}</h3>
-              <ArrowUpRight aria-hidden="true" />
-            </div>
-            <p>{p.summary}</p>
-            <span className="project-stack mono">
-              {p.stack.slice(0, 3).join("  /  ")}
-            </span>
-          </Link>
-        ))}
+            </Link>
+          );
+          if (!p.story) return card;
+          return (
+            <article key={p.slug} className={"project " + p.slug}>
+              {card}
+              <div className="mt-3 flex flex-wrap gap-x-6">
+                <External href={site.github + "/" + p.repo}>GitHub</External>
+                <External href={p.live}>Live site</External>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

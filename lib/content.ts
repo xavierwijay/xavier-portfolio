@@ -119,29 +119,37 @@ export const projects = [
   {
     slug: "srengenge",
     summary:
-      "A coastal trip planner where groups can compare packages, calculate a total and ask about dates on WhatsApp.",
-    title: "Srengenge Surf Camp",
-    repo: "srengengesurf-2",
-    type: "Travel website",
+      "A lighter mobile experience for a surf operator in Java, pairing coastal photography with interactive trip pricing and WhatsApp inquiries.",
+    title: "Srengenge Surf Trip",
+    repo: "revitalisasi-projek-srengene/tree/refactor/technical-modernization",
+    type: "Tourism website",
     live: "https://www.srengengetrip.online/",
-    stack: ["Astro", "Swiper", "JavaScript", "AOS", "CSS"],
+    stack: ["Astro 7.5.2", "TypeScript", "Swiper", "CSS", "Playwright"],
     overview:
-      "A surf trip website that takes visitors from a first look at the coast to choosing a package and starting a conversation.",
-    context:
-      "The site brings the camp, its surroundings and its trip options together on one page. The original HTML site was reorganized into Astro components.",
-    problem:
-      "A group needs to compare trips and understand how the price changes with the number of people before sending an inquiry.",
-    approach:
-      "Astro renders the page sections. Swiper handles the photo and package carousels, while each package reads its own base price to calculate a group total.",
-    solution:
-      "Visitors can explore photographs, adjust the group size and open WhatsApp with the trip details already filled in. The contact section also offers email.",
-    features: [
-      "Trip package carousel",
-      "Group price calculation",
-      "Photo gallery",
-      "Prefilled WhatsApp inquiries",
+      "I rebuilt Srengenge’s website so groups can explore the Pacitan coast, compare trips and check their total before messaging the team.",
+    captions: [
+      "Srengenge’s hand-lettered homepage over a photograph of the surf",
+      "Surfin Pacitan for three passengers, with the group total in rupiah",
     ],
-    captions: ["Surf camp landing page", "Trip packages"],
+    story: {
+      testing:
+        "The mobile menu moves focus to the chosen section. Playwright regression tests cover keyboard navigation, gallery focus, group totals and WhatsApp links.",
+      benchmark:
+        "https://github.com/xavierwijay/revitalisasi-projek-srengene/blob/97e12de1449fc4a41b1fa08447d199d2927eb317/docs/PHASE_8_PROGRESS.md#controlled-performance",
+      galleryImage: "/images/projects/srengenge/gallery.webp",
+      challenge:
+        "I wanted to keep Srengenge’s hand lettering and surf photography while making the site lighter on phones. Repeated package markup also meant a rate change could leave a WhatsApp quote out of date.",
+      approach:
+        "I built reusable Astro components around a single TypeScript catalog. Editing a price there updates the trip card, WhatsApp draft and structured offer for search engines on the next build.",
+      pricing:
+        "On the two-day Pacitan trip, changing the group size from one to three updates the total to Rp 2.850.000. WhatsApp opens with the trip, passenger count and total ready to review and send.",
+      availability:
+        "Only fixed-price trips show a calculator. Custom trips invite an inquiry, while unavailable trips sit in a separate list without a booking link.",
+      gallery:
+        "Six photographs introduce the trip, from surfing to yoga on a terrace. Visitors can browse all 15 in a lightbox. Responsive WebP previews keep the full-size files out of the initial download.",
+      engineering:
+        "I used shared design tokens and scoped CSS, hosted Poppins locally and replaced AOS with CSS animations that respect reduced-motion preferences.",
+    },
   },
   {
     slug: "surya-panel",
